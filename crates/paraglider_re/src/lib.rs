@@ -23,10 +23,23 @@ use libskyrim::{
     version::Version,
 };
 
+/// Part of the version in `Cargo.toml`.
+const fn number(text: &str) -> u16 {
+    match u16::from_str_radix(text, 10) {
+        Ok(number) => number,
+        Err(_) => panic!("version part is not a u16"),
+    }
+}
+
 libskyrim::plugin_declaration! {
-    version: Version::new(0, 1, 0, 0),
+    version: Version::new(
+        number(env!("CARGO_PKG_VERSION_MAJOR")),
+        number(env!("CARGO_PKG_VERSION_MINOR")),
+        number(env!("CARGO_PKG_VERSION_PATCH")),
+        0,
+    ),
     name: "paraglider_re",
-    author: "SARDONYX",
+    author: env!("CARGO_PKG_AUTHORS"),
     support_email: "",
     struct_compatibility: StructCompatibility::Independent,
     runtime_compatibility: RuntimeCompatibility::from_version_independence(

@@ -1,6 +1,8 @@
 [workspace.package]
+authors      = ["SARDONYX"]
 edition      = "2024"
 license      = "GPL-3.0-or-later"
+repository   = "https://github.com/SARDONYX-sard/paraglider_re"
 rust-version = "1.99"
 version      = "0.1.0"
 

@@ -1,2 +1,9 @@
+# Links the C runtime into the DLL, so that players do not need the
+# Visual C++ Redistributable.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
+
 [alias]
-xtask = "run --quiet --package xtask --"
+xtask       = "run --quiet --package xtask --"
+install-bin = "run --quiet --package xtask -- install-bin"
+release     = "run --quiet --package xtask -- release"

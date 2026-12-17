@@ -3,3 +3,6 @@ name              = "xtask"
 edition.workspace = true
 version.workspace = true
 publish           = false
+
+[dependencies]
+semver = "1.0.27"

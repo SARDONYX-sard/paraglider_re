@@ -95,9 +95,14 @@ speeds by animation variable (`FALLSTATE`). `iRegisterDelay` is not needed anymo
 
 ```sh
 cargo test --workspace
-cargo xtask build --release            # -> build/mods/paraglider_re
-cargo xtask build --release "D:/path/to/MO2/mods/paraglider_re"
+cargo xtask build                                 # debug build -> build/mods/paraglider_re
+cargo install-bin "D:/path/to/MO2/mods/paraglider_re" # release build into the mod folder
+cargo release 0.1.1-beta.1                        # test, set version, commit, tag and push
+cargo release --patch                             # or --minor / --major: raise the current version
 ```
+
+`cargo release` needs a clean `main` branch; with `--no-push` everything stays local. The C runtime is
+linked statically, so players do not need the Visual C++ Redistributable.
 
 Files in `mod/` are copied over the output. Changed `Nemesis_Engine` files would go there
 too; none are needed at the moment.
