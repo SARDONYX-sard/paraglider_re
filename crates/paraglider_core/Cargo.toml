@@ -1,0 +1,13 @@
+[package]
+name                   = "paraglider_core"
+description            = "Game-independent settings and flight logic of paraglider_re"
+edition.workspace      = true
+license.workspace      = true
+rust-version.workspace = true
+version.workspace      = true
+publish                = false
+
+[dependencies]
+ech_core   = { workspace = true }
+serde      = { workspace = true }
+serde_json = { workspace = true }

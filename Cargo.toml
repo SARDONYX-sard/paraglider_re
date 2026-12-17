@@ -1,0 +1,28 @@
+[workspace.package]
+edition      = "2024"
+license      = "GPL-3.0-or-later"
+rust-version = "1.99"
+version      = "0.1.0"
+
+[workspace]
+members         = ["crates/*", "xtask"]
+default-members = ["crates/paraglider_re"]
+resolver        = "3"
+
+[workspace.dependencies]
+libskyrim   = { git = "https://github.com/SARDONYX-forks/CommonLib-SkyrimLib.git", rev = "9fac4fc", features = ["se", "ae"] }
+serde       = { version = "1.0.228", features = ["derive"] }
+serde_json  = "1.0.145"
+ech_core = { git = "https://github.com/SARDONYX-sard/equip_cycler.git", rev = "9c9cc073d412d3d6dfb866cdf18ecbb6ccddac08" }
+skse_menu_framework = { git = "https://github.com/SARDONYX-sard/equip_cycler.git", rev = "9c9cc073d412d3d6dfb866cdf18ecbb6ccddac08" }
+
+[profile.release]
+panic         = "abort"
+codegen-units = 1
+lto           = true
+# Keep a PDB so crash loggers can resolve addresses to source lines.
+debug = "line-tables-only"
+strip = "none"
+
+[profile.dev]
+panic = "abort"

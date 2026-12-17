@@ -1,0 +1,16 @@
+[package]
+name                   = "paraglider_re"
+description            = "Paraglider for Skyrim SE / AE, written in Rust"
+edition.workspace      = true
+license.workspace      = true
+rust-version.workspace = true
+version.workspace      = true
+publish                = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+libskyrim       = { workspace = true }
+paraglider_core = { path = "../paraglider_core" }
+skse_menu_framework = { workspace = true }

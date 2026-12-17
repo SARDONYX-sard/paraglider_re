@@ -1,0 +1,30 @@
+name: Build
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+  MOD_NAME: paraglider_re
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: $/.github/actions/setup-rust
+        with:
+          cache-key: debug
+
+      - name: Build dll
+        run: cargo xtask build
+
+      - name: Upload a Build Artifact
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: ${{ env.MOD_NAME }}
+          path: |
+            ./build/mods/${{ env.MOD_NAME }}/
