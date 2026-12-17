@@ -9,6 +9,10 @@ env:
   CARGO_TERM_COLOR: always
   MOD_NAME: paraglider_re
 
+# To create the GitHub release.
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: windows-latest
@@ -27,3 +31,16 @@ jobs:
           name: ${{ env.MOD_NAME }}
           path: |
             ./build/mods/${{ env.MOD_NAME }}/
+
+      - name: Publish the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          zip="$MOD_NAME-$TAG.zip"
+          (cd "build/mods/$MOD_NAME" && 7z a -tzip "$GITHUB_WORKSPACE/$zip" SKSE)
+          args=(--verify-tag --title "$TAG" --generate-notes)
+          # v0.1.1-beta.1
+          if [[ "$TAG" == *-* ]]; then args+=(--prerelease); fi
+          gh release create "$TAG" "$zip" "${args[@]}"

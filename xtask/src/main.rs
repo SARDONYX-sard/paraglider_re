@@ -18,8 +18,8 @@ usage:
       Same as `cargo xtask build --release <DIR>`. DIR is the mod folder, such
       as \"D:/MO2/mods/paraglider_re\". Existing settings are kept.
   cargo release <VERSION | --major | --minor | --patch> [--no-push]
-      Test, set the version, commit, tag `vVERSION` and push both, which starts
-      the release workflow. VERSION is like 0.0.1 or v0.1.1-beta.1.
+      Test, set the version, commit, tag `vVERSION` and push both, which makes
+      CI publish a GitHub release. VERSION is like 0.0.1 or v0.1.1-beta.1.
       The options raise that part of the current version; 0.2.0-beta.1 becomes
       0.2.0 with --minor or --patch.";
 
